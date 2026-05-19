@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlashEnglish 🌟</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- En-tête -->
+  <header>
+    <h1>⚡ FlashEnglish</h1>
+    <p class="subtitle">Apprends l'anglais avec des flashcards !</p>
+  </header>
+
+  <!-- Écran principal (jeu) -->
+  <main id="game-screen">
+
+    <!-- Barre de progression -->
+    <div class="progress-bar-container">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+    <p class="progress-text" id="progress-text">Carte 1 / 20</p>
+
+    <!-- Compteur de score -->
+    <div class="score-bar">
+      <span class="score-item score-good">✅ <span id="score-good">0</span></span>
+      <span class="score-item score-bad">❌ <span id="score-bad">0</span></span>
+    </div>
+
+    <!-- La flashcard (recto / verso) -->
+    <div class="card-scene">
+      <div class="card" id="card">
+        <!-- Recto : mot en anglais -->
+        <div class="card-face card-front">
+          <p class="card-label">🇬🇧 Anglais</p>
+          <h2 id="word-english">Apple</h2>
+          <p class="card-hint">Clique pour voir la traduction 👆</p>
+        </div>
+        <!-- Verso : traduction en français -->
+        <div class="card-face card-back">
+          <p class="card-label">🇫🇷 Français</p>
+          <h2 id="word-french">Pomme</h2>
+          <p class="card-hint">Tu savais ?</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Boutons de réponse (cachés jusqu'au retournement) -->
+    <div class="answer-buttons" id="answer-buttons">
+      <button class="btn btn-bad" id="btn-bad">❌ Je ne savais pas</button>
+      <button class="btn btn-good" id="btn-good">✅ Je savais !</button>
+    </div>
+
+    <!-- Message d'instruction avant retournement -->
+    <p class="instruction" id="instruction">Clique sur la carte pour la retourner</p>
+
+  </main>
+
+  <!-- Écran de résultat final -->
+  <div id="result-screen" class="hidden">
+    <div class="result-card">
+      <div class="result-emoji" id="result-emoji">🎉</div>
+      <h2 id="result-title">Excellent !</h2>
+      <p id="result-message">Tu as réussi 18 cartes sur 20 !</p>
+      <div class="result-score">
+        <span class="score-item score-good">✅ <span id="final-good">0</span></span>
+        <span class="score-item score-bad">❌ <span id="final-bad">0</span></span>
+      </div>
+      <button class="btn btn-restart" id="btn-restart">🔄 Recommencer</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

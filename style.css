@@ -1,0 +1,327 @@
+/* =========================================
+   FlashEnglish — Feuille de style principale
+   ========================================= */
+
+/* --- Variables de couleurs --- */
+:root {
+  --couleur-fond: #f0f4ff;
+  --couleur-primaire: #6c63ff;
+  --couleur-secondaire: #ff6584;
+  --couleur-vert: #2ecc71;
+  --couleur-rouge: #e74c3c;
+  --couleur-texte: #2d2d2d;
+  --couleur-carte: #ffffff;
+  --ombre: 0 8px 30px rgba(0, 0, 0, 0.12);
+  --rayon: 20px;
+}
+
+/* --- Reset & base --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  color: var(--couleur-texte);
+}
+
+/* --- En-tête --- */
+header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+header h1 {
+  font-size: 2.2rem;
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  letter-spacing: 1px;
+}
+
+header .subtitle {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 1rem;
+  margin-top: 6px;
+}
+
+/* --- Écran de jeu --- */
+#game-screen {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+/* --- Barre de progression --- */
+.progress-bar-container {
+  width: 100%;
+  height: 10px;
+  background: rgba(255,255,255,0.3);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background: #f9ca24;
+  border-radius: 10px;
+  transition: width 0.5s ease;
+  width: 0%;
+}
+
+.progress-text {
+  color: rgba(255,255,255,0.9);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* --- Compteur de score --- */
+.score-bar {
+  display: flex;
+  gap: 24px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 50px;
+  padding: 8px 24px;
+}
+
+.score-item {
+  font-size: 1rem;
+  font-weight: 700;
+  color: white;
+}
+
+/* --- La scène de la carte (pour l'animation 3D) --- */
+.card-scene {
+  width: 100%;
+  max-width: 420px;
+  height: 240px;
+  perspective: 1000px; /* Donne la profondeur 3D */
+  cursor: pointer;
+}
+
+/* --- La carte elle-même --- */
+.card {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: var(--rayon);
+}
+
+/* Classe ajoutée par JavaScript pour retourner la carte */
+.card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+/* --- Faces de la carte (recto et verso) --- */
+.card-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden; /* Cache la face de derrière */
+  border-radius: var(--rayon);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  box-shadow: var(--ombre);
+  padding: 20px;
+}
+
+/* Recto : fond blanc avec accent coloré */
+.card-front {
+  background: #ffffff;
+  border-top: 6px solid var(--couleur-primaire);
+}
+
+/* Verso : fond dégradé coloré */
+.card-back {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  transform: rotateY(180deg); /* Retourné par défaut */
+  color: white;
+}
+
+.card-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  opacity: 0.7;
+}
+
+.card-face h2 {
+  font-size: 2.4rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.card-front h2 {
+  color: var(--couleur-primaire);
+}
+
+.card-hint {
+  font-size: 0.85rem;
+  opacity: 0.6;
+  margin-top: 4px;
+}
+
+/* --- Boutons de réponse --- */
+.answer-buttons {
+  display: flex;
+  gap: 16px;
+  width: 100%;
+  justify-content: center;
+  transition: opacity 0.3s ease;
+}
+
+.answer-buttons.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* --- Boutons en général --- */
+.btn {
+  border: none;
+  border-radius: 50px;
+  padding: 14px 28px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  flex: 1;
+  max-width: 200px;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-good {
+  background: var(--couleur-vert);
+  color: white;
+}
+
+.btn-bad {
+  background: var(--couleur-rouge);
+  color: white;
+}
+
+.btn-restart {
+  background: var(--couleur-primaire);
+  color: white;
+  font-size: 1.1rem;
+  padding: 16px 40px;
+  margin-top: 10px;
+}
+
+/* --- Message d'instruction --- */
+.instruction {
+  color: rgba(255,255,255,0.8);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.instruction.hidden {
+  display: none;
+}
+
+/* --- Écran de résultat final --- */
+#result-screen {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#result-screen.hidden {
+  display: none;
+}
+
+.result-card {
+  background: white;
+  border-radius: var(--rayon);
+  padding: 40px 30px;
+  text-align: center;
+  box-shadow: var(--ombre);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  animation: apparition 0.5s ease;
+}
+
+@keyframes apparition {
+  from { opacity: 0; transform: scale(0.8); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.result-emoji {
+  font-size: 4rem;
+}
+
+.result-card h2 {
+  font-size: 2rem;
+  color: var(--couleur-primaire);
+}
+
+.result-card p {
+  font-size: 1.1rem;
+  color: #555;
+}
+
+.result-score {
+  display: flex;
+  gap: 24px;
+  background: #f5f5f5;
+  border-radius: 50px;
+  padding: 10px 30px;
+}
+
+.result-score .score-item {
+  color: var(--couleur-texte);
+  font-size: 1.1rem;
+}
+
+/* --- Classe utilitaire --- */
+.hidden {
+  display: none;
+}
+
+/* --- Responsive mobile --- */
+@media (max-width: 480px) {
+  header h1 {
+    font-size: 1.8rem;
+  }
+
+  .card-scene {
+    height: 200px;
+  }
+
+  .card-face h2 {
+    font-size: 1.9rem;
+  }
+
+  .btn {
+    padding: 12px 18px;
+    font-size: 0.9rem;
+  }
+}
